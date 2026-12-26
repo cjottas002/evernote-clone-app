@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <!-- Se enlaza el código que no depende de WPF para poder ejecutar las pruebas en cualquier sistema. -->
+  <ItemGroup>
+    <Compile Include="..\EvernoteClone\Models\**\*.cs" LinkBase="Linked\Models" />
+    <Compile Include="..\EvernoteClone\ViewModels\**\*.cs" LinkBase="Linked\ViewModels" />
+    <Compile Include="..\EvernoteClone\Services\**\*.cs" Exclude="..\EvernoteClone\Services\Azure\**" LinkBase="Linked\Services" />
+    <Compile Include="..\EvernoteClone\Configuration\FirebaseOptions.cs" LinkBase="Linked\Configuration" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="Moq" Version="4.21.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.v3.mtp-off" Version="4.0.4" />
+  </ItemGroup>
+
+</Project>

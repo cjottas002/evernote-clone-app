@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "notebook": {
+      ".read": "auth !== null && query.orderByChild === 'UserId' && query.equalTo === auth.uid",
+      ".indexOn": [
+        "UserId"
+      ],
+      "$id": {
+        ".write": "auth !== null && (!data.exists() || data.child('UserId').val() === auth.uid) && (!newData.exists() || newData.child('UserId').val() === auth.uid)"
+      }
+    },
+    "note": {
+      ".read": "auth !== null && query.orderByChild === 'UserId' && query.equalTo === auth.uid",
+      ".indexOn": [
+        "UserId"
+      ],
+      "$id": {
+        ".write": "auth !== null && (!data.exists() || data.child('UserId').val() === auth.uid) && (!newData.exists() || newData.child('UserId').val() === auth.uid)"
+      }
+    }
+  }
+}

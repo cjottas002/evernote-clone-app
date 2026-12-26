@@ -1,0 +1,122 @@
+<Window x:Class="EvernoteClone.Views.NotesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:vm="clr-namespace:EvernoteClone.ViewModels"
+        xmlns:uc="clr-namespace:EvernoteClone.Views.UserControls"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance vm:NotesVm}"
+        Title="Notes" Height="600" Width="800">
+
+    <DockPanel>
+
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="File">
+                <MenuItem Header="New notebook"
+                          Command="{Binding NewNotebookCommand}" />
+
+                <MenuItem Header="New note"
+                          Command="{Binding NewNoteCommand}" />
+
+                <Separator />
+                <MenuItem Header="Exit" Click="ExitMenuItem_Click" />
+            </MenuItem>
+        </Menu>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusTextBlock" />
+            </StatusBarItem>
+            <StatusBarItem>
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="Firebrick" />
+            </StatusBarItem>
+        </StatusBar>
+
+        <ListView DockPanel.Dock="Left"
+                  Background="MidnightBlue"
+                  Width="140"
+                  SelectedItem="{Binding SelectedNotebook, Mode=TwoWay}"
+                  ItemsSource="{Binding Notebooks}">
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+
+                        <uc:DisplayNoteBook>
+                            <uc:DisplayNoteBook.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Rename"
+                                              Command="{Binding StartEditingCommand}" />
+                                </ContextMenu>
+                            </uc:DisplayNoteBook.ContextMenu>
+                        </uc:DisplayNoteBook>
+
+                        <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                                 VerticalAlignment="Center"
+                                 IsVisibleChanged="NotebookNameTextBox_IsVisibleChanged"
+                                 Visibility="{Binding IsEditing, Converter={StaticResource BooleanToVisibility}}">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding EndEditingCommand}" />
+                            </TextBox.InputBindings>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:InvokeCommandAction Command="{Binding EndEditingCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </TextBox>
+
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+        </ListView>
+
+        <ListView DockPanel.Dock="Left"
+                  Width="140"
+                  SelectedItem="{Binding SelectedNote, Mode=TwoWay}"
+                  ItemsSource="{Binding Notes}">
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <uc:DisplayNote />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+        </ListView>
+
+        <ToolBarTray DockPanel.Dock="Top" IsEnabled="{Binding IsContentLoaded}">
+            <ToolBar>
+                <Button x:Name="SpeechButton" Content="Speech" Click="SpeechButton_Click" />
+
+                <ToggleButton x:Name="BoldButton" Click="BoldButton_Click">
+                    <TextBlock Text="B" FontWeight="Bold" />
+                </ToggleButton>
+
+                <ToggleButton x:Name="ItalicButton" Click="ItalicButton_Click">
+                    <TextBlock Text="I" FontStyle="Italic" />
+                </ToggleButton>
+
+                <ToggleButton x:Name="UnderlineButton" Click="UnderlineButton_Click">
+                    <TextBlock Text="U" TextDecorations="Underline" />
+                </ToggleButton>
+
+                <ComboBox x:Name="FontFamilyComboBox" Width="100"
+                          SelectionChanged="FontFamilyComboBox_SelectionChanged" />
+
+                <ComboBox x:Name="FontSizeComboBox" Width="50" IsEditable="True"
+                          TextBoxBase.TextChanged="FontSizeComboBox_TextChanged" />
+
+                <Button x:Name="SaveButton" Content="Save" Click="SaveButton_Click" />
+            </ToolBar>
+        </ToolBarTray>
+
+        <RichTextBox x:Name="ContentRichTextBox"
+                     IsEnabled="{Binding IsContentLoaded}"
+                     VerticalScrollBarVisibility="Auto"
+                     TextChanged="ContentRichTextBox_TextChanged"
+                     SelectionChanged="ContentRichTextBox_SelectionChanged" />
+
+    </DockPanel>
+</Window>

@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="EvernoteClone/EvernoteClone.csproj" />
+  <Project Path="EvernoteClone.Tests/EvernoteClone.Tests.csproj" />
 </Solution>
